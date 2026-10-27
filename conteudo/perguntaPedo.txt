@@ -1,0 +1,17 @@
+Os parênteses indicam um par ordenado, ordem dos números importa rigidamente.
+
+0 -> 1
+1 -> 2
+
+Dígrafo (Dirigido)
+Arestas: ((0,1), (1,2))
+
+++++++++++++++++
+
+As chaves indicam um conjunto numérico. Em um conjunto, os elementos são apenas listados, o que significa que a ordem não importa.
+
+0 <=> 1
+1 <=> 2
+
+Grafo Não Dirigido
+Arestas: ({0,1}, {1,2})
