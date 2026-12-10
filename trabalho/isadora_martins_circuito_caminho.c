@@ -17,9 +17,6 @@ Saida: isadora_martins_t1_b1_circuito_caminho.saida (e terminal)
 #include <stdlib.h>
 #include <string.h>
 
-#define ARQUIVO_ENTRADA "t1_b1_circuito_caminho.entrada"
-#define ARQUIVO_SAIDA "isadora_martins_t1_b1_circuito_caminho.saida"
-
 #define MODO_PASSEIO 1
 #define MODO_TRILHA 2
 #define MODO_CIRCUITO 3
@@ -766,14 +763,14 @@ main(void)
   struct grafo *g;
   FILE *saida;
 
-  g = ler_grafo_do_arquivo(ARQUIVO_ENTRADA);
+  g = ler_grafo_do_arquivo("t1_b1_circuito_caminho.entrada");
   if (g == NULL) {
-    fprintf(stderr, "Erro: nao foi possivel abrir %s\n", ARQUIVO_ENTRADA);
+    fprintf(stderr, "Erro: nao foi possivel abrir %s\n", "t1_b1_circuito_caminho.entrada");
     return 1;
   }
-  saida = fopen(ARQUIVO_SAIDA, "w");
+  saida = fopen("isadora_martins_t1_b1_circuito_caminho.saida", "w");
   if (saida == NULL) {
-    fprintf(stderr, "Erro: nao foi possivel criar %s\n", ARQUIVO_SAIDA);
+    fprintf(stderr, "Erro: nao foi possivel criar %s\n", "isadora_martins_t1_b1_circuito_caminho.saida");
     liberar_grafo(g);
     return 1;
   }
@@ -806,7 +803,7 @@ main(void)
   listar_ciclos(g, saida);
 
   fclose(saida);
-  copiar_saida_para_terminal(ARQUIVO_SAIDA);
+  copiar_saida_para_terminal("isadora_martins_t1_b1_circuito_caminho.saida");
   liberar_grafo(g);
   return 0;
 }
